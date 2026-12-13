@@ -1,0 +1,16 @@
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.exe
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.deps.json
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.runtimeconfig.json
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.runtimeconfig.dev.json
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.dll
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\bin\Debug\net11.0\AttendanceSystem.pdb
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.GeneratedMSBuildEditorConfig.editorconfig
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.AssemblyInfoInputs.cache
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.AssemblyInfo.cs
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.csproj.CoreCompileInputs.cache
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.dll
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\refint\AttendanceSystem.dll
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.pdb
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\AttendanceSystem.genruntimeconfig.cache
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\ref\AttendanceSystem.dll
+D:\CSharpProjects\AttendanceSystem\AttendanceSystem\obj\Debug\net11.0\Attendan.64016B0E.Up2Date
