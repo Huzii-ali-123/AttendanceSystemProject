@@ -1,0 +1,170 @@
+========================================================
+VIVA NOTES - STUDENT ATTENDANCE MANAGEMENT SYSTEM
+========================================================
+
+(a) PLAIN-ENGLISH EXPLANATION OF EVERY METHOD (2 LINES EACH)
+--------------------------------------------------------
+
+1. Main(string[] args)
+   Starts the program and uses a do-while loop to keep showing the menu.
+   It stops only when the user picks option 8 to exit.
+
+2. RunMenuChoice(int choice)
+   Looks at the number the user picked from the menu.
+   Sends options 1-4 to RunStudentChoice and options 5-8 to RunReportAndFileChoice.
+
+3. RunStudentChoice(int choice)
+   Uses a switch statement to run option 1, 2, 3, or 4.
+   Calls AddStudent, MarkAttendance, ShowPercentages, or ShowLowAttendance.
+
+4. RunReportAndFileChoice(int choice)
+   Uses a switch statement to run option 5, 6, 7, or 8.
+   Calls ShowMonthlyReport, SaveData, LoadData, or ExitProgram.
+
+5. ExitProgram()
+   Asks the user if they want to save before closing (1 = Yes, 0 = No).
+   If the user picks 1, it calls SaveData and then says Goodbye.
+
+6. ShowMenu()
+   Prints the title and the 8 numbered menu options on the screen.
+   Does not take any input; it only displays text.
+
+7. ReadIntInRange(string message, int min, int max)
+   Shows a message and reads a number from the user using a do-while loop.
+   If the number is smaller than min or bigger than max, it prints an error and asks again.
+
+8. AddStudent()
+   Checks if studentCount is already 40 (the maximum limit).
+   If not full, it reads the student's name, clears their 30 days, and adds 1 to studentCount.
+
+9. ClearStudentDays(int studentNumber)
+   Uses a for loop over 30 days to set every day to false (absent) for a new student.
+   Makes sure a newly added student starts with a clean attendance record.
+
+10. MarkAttendance()
+    Checks if any students exist; if yes, asks the user for a day from 1 to 30.
+    Calls MarkOneDayForAll to ask present or absent for each student on that day.
+
+11. MarkOneDayForAll(int dayNumber)
+    Subtracts 1 from dayNumber because array indexes start at 0, then loops through all students.
+    Asks 1 (Present) or 0 (Absent) for each student and stores true or false in attendance.
+
+12. CalculatePercentage(int studentNumber)
+    Loops through all 30 days for one student and counts how many days are true.
+    Multiplies presentDays by 100 and divides by 30 to return a whole-number percentage.
+
+13. ShowPercentages()
+    Checks if there are students, then loops through each student from 0 to studentCount - 1.
+    Calls CalculatePercentage for each student and prints "Name - Percentage%".
+
+14. ShowLowAttendance()
+    Checks if any students have been added yet.
+    If students exist, it calls PrintLowAttendanceList to find students below 75%.
+
+15. PrintLowAttendanceList()
+    Loops through all students and checks if CalculatePercentage(i) is less than 75.
+    Prints matching students, or prints "No student is below 75%." if none were found.
+
+16. ShowMonthlyReport()
+    Checks if any students exist in the list.
+    If yes, loops through all students and calls PrintStudentReport for each student.
+
+17. PrintStudentReport(int studentNumber)
+    Prints the student's name on one line, then loops through all 30 days.
+    Prints "P " if true or "A " if false on the next line.
+
+18. SaveData()
+    Creates a string array sized 1 + studentCount * 31, puts studentCount on line 0, and fills each student's name and 30 days.
+    Writes all lines into "attendance.txt" using File.WriteAllLines.
+
+19. SaveStudentDays(int studentNumber, string[] lines, int lineNumber)
+    Loops through all 30 days of one student and stores "1" for true or "0" for false in the lines array.
+    Increases lineNumber by 1 each time and returns the updated lineNumber.
+
+20. LoadData()
+    Checks with File.Exists if "attendance.txt" is present, then reads all lines using File.ReadAllLines.
+    Reads studentCount from line 0 and loops through the file to fill names and attendance back in.
+
+21. LoadStudentDays(int studentNumber, string[] lines, int lineNumber)
+    Loops through the next 30 lines for one student and converts each line to a number.
+    Sets attendance to true if the number is 1, or false if it is 0, and returns the updated lineNumber.
+
+
+(b) HOW THE 2D ARRAY WORKS (4 SIMPLE LINES + EXAMPLE)
+--------------------------------------------------------
+
+1. Think of bool[,] attendance = new bool[40, 30]; as a grid or table with 40 rows and 30 columns.
+2. Each row (0 to 39) belongs to one student, matching the same position in the names array.
+3. Each column (0 to 29) belongs to one day of the month (Day 1 is index 0, Day 30 is index 29).
+4. Each box holds true if that student was present on that day, or false if absent.
+
+Small example (first 2 students, first 4 days):
+                 Day 1 (0)   Day 2 (1)   Day 3 (2)   Day 4 (3)
+Student 0 (Ali):   true        false       true        true
+Student 1 (Sara):  false       true        true        false
+
+So attendance[0, 1] is false (Ali was absent on Day 2).
+And attendance[1, 2] is true (Sara was present on Day 3).
+
+
+(c) HOW THE SAVE FILE (attendance.txt) IS LAID OUT
+--------------------------------------------------------
+
+The file stores one value per line, in a fixed order:
+- Line 0: Total number of students (studentCount).
+- Then for each student, 31 lines in a row:
+  - 1 line for the student's name
+  - 30 lines for Day 1 to Day 30 ("1" = present, "0" = absent)
+
+Tiny example (if 2 students were saved, shown with just first 3 days + ... for rest):
+Line 0:  2
+Line 1:  Ali
+Line 2:  1          (Ali Day 1 = present)
+Line 3:  0          (Ali Day 2 = absent)
+Line 4:  1          (Ali Day 3 = present)
+...      (27 more lines of 1 or 0 for Ali's Days 4 to 30)
+Line 32: Sara
+Line 33: 0          (Sara Day 1 = absent)
+Line 34: 1          (Sara Day 2 = present)
+Line 35: 1          (Sara Day 3 = present)
+...      (27 more lines of 1 or 0 for Sara's Days 4 to 30)
+
+
+(d) 12 LIKELY VIVA QUESTIONS AND SIMPLE ANSWERS
+--------------------------------------------------------
+
+Q1: Why did you make names, attendance, and studentCount static at the top of Program?
+A1: Because all static methods in class Program need to share and update the same student data.
+
+Q2: Why is the size of attendance [40, 30]?
+A2: 40 is for the maximum number of students, and 30 is for the 30 days in a month.
+
+Q3: Why do we write int dayIndex = dayNumber - 1;?
+A3: Because humans count days from 1 to 30, while C# arrays start counting from index 0 to 29.
+
+Q4: Why did you use studentCount instead of looping up to 40 every time?
+A4: Because if only 5 students are added, we only want to mark, show, and save those 5 students, not 35 empty spots.
+
+Q5: How does ReadIntInRange prevent invalid numbers?
+A5: It uses a do-while loop that keeps asking until the entered number is greater than or equal to min and less than or equal to max.
+
+Q6: Why did you use a do-while loop for the main menu instead of a while loop?
+A6: Because a do-while loop always runs at least once, so the menu shows up immediately before checking if choice != 8.
+
+Q7: Why do you put break at the end of every case in switch?
+A7: To stop the switch after running the chosen case so it does not fall into the next case.
+
+Q8: How does CalculatePercentage work?
+A8: It loops through 30 days, counts how many days have true, then computes presentDays * 100 / 30 as a whole number.
+
+Q9: Why do you write presentDays * 100 / 30 instead of (presentDays / 30) * 100?
+A9: Because in int division, presentDays / 30 would become 0 whenever presentDays is less than 30. Multiplying by 100 first avoids getting 0.
+
+Q10: Why is totalLines equal to 1 + studentCount * 31 in SaveData?
+A10: Line 0 stores studentCount (1 line), and each student uses 1 line for the name plus 30 lines for attendance (31 lines per student).
+
+Q11: What happens if you click Load data before saving any file?
+A11: File.Exists("attendance.txt") returns false, so the program prints "File attendance.txt does not exist." instead of crashing.
+
+Q12: Why did you split big tasks into smaller methods like PrintStudentReport and SaveStudentDays?
+A12: So each method does one simple job, stays short (under 25 lines), and is easy to read and explain.
